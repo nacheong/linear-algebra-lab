@@ -1,0 +1,45 @@
+# id|topic|skill|section|source|difficulty|weight|minutes|prerequisites
+classify|Systems & matrices|Consistency and solution types|1.1, 1.2|Test 1 A6–7/B5; Final 2 Q25|2|5|2|
+rref|Systems & matrices|Gaussian and Gauss–Jordan elimination|1.2|Test 1 A1–2; Final 2 Q19|2|5|3|
+solve|Systems & matrices|Solutions and free parameters|1.2, 1.6|Test 1 A4/B3; Final 2 Q25|3|5|4|rref,classify
+matrix|Systems & matrices|Products, sums, transposes|1.3|Test 1 B2; Final 2 Q7,14|2|5|2|
+shape|Systems & matrices|Dimensions and conformity|1.3|Final 2 Q7; Test 1 T/F|1|3|1|
+inverse|Systems & matrices|Matrix inverse and adjugate|1.4–1.6, 2.3|Test 1 B6,12; Final 2 Q21|2|5|3|matrix
+elementary|Systems & matrices|Elementary matrices and row operations|1.5|Test 1 A9/B7; Final 1 Q35; Final 2 Q9|2|4|2|matrix
+identity|Systems & matrices|Transpose, symmetry, idempotence, nilpotence|1.4, 1.7|Test 1 T/F; Final 1 Q34,38; Final 2 Q31|3|5|2|matrix
+invertible|Systems & matrices|Equivalent invertibility conditions|1.6, 2.3, 5.1|Final 2 Q33; Test 1 T/F|3|5|2|inverse,determinant
+determinant|Determinants|Cofactor expansion and triangular reduction|2.1–2.2|Test 1 A14; Final 1 Q36; Final 2 Q20|2|5|3|matrix
+detlaws|Determinants|Determinant laws and singular parameters|2.2–2.3|Test 1 A11,13/B4,14–15; Final 1 Q37; Final 2 Q22|3|5|3|determinant
+cramer|Determinants|Cramer’s rule|2.3|Assigned §2.3|2|2|3|determinant
+interpolate|Euclidean geometry|Displacement and fractional interpolation|3.1|Test 2 A12/B12; Final 2 Q3|1|4|2|
+dot|Euclidean geometry|Norm, angle, dot product and distance|3.2|Test 2 A13–14/B15; Final 1 Q24,29|2|5|2|
+projection|Euclidean geometry|Orthogonality and vector projection|3.3|Test 2 B11; Final 1 Q10; Final 2 Q26|2|5|3|dot
+line|Euclidean geometry|Parametric equations and incidence|3.4|Test 2 A9/B10; Final 1 Q33|2|4|2|interpolate
+plane|Euclidean geometry|Plane equations and normals|3.4–3.5|Test 2 A8/B9; Final 1 Q31; Final 2 Q5|3|5|3|line,cross
+distance|Euclidean geometry|Point, line and plane distances|3.3–3.5|Test 2 A11/B14; Final 1 Q30|3|4|3|projection,plane
+cross|Euclidean geometry|Cross product, areas and triple products|3.5|Test 2 A10/B13|2|4|3|dot
+axioms|Vector spaces|Vector space axioms and nonstandard operations|4.1|Test 2 A15–16/B16; Final 2 Q24,27|3|5|2|
+subspace|Vector spaces|Subspaces and closure counterexamples|4.2|Test 2 A17–19/B17–19; Final 1 Q17–20|3|5|2|axioms
+span|Vector spaces|Linear combinations and span membership|4.3|Test 2 A20/B8; Final 1 Q3–4|2|5|3|solve,subspace
+independent|Vector spaces|Linear independence and parameter conditions|4.4|Final 1 Q1,5; Final 2 Q16|3|5|3|span
+basis|Vector spaces|Bases of polynomial or matrix subspaces|4.5|Final 1 Q2,11; Final 2 Q17|3|5|3|independent
+coordinates|Vector spaces|Coordinates relative to an ordered basis|4.5|Final 1 Q6; Test 2 B8|2|5|3|basis,solve
+dimension|Vector spaces|Dimension and basis extension|4.6|Final 1 Q7–8,12,14,20; Final 2 Q32|2|5|2|basis
+fundamental|Vector spaces|Row, column and null spaces|4.8; rank-nullity from sample exams and §4.9|Final 1 Q15–16; Final 2 Q13,23,29|3|5|4|dimension,rref
+gram|Vector spaces|Gram–Schmidt and orthonormal bases|6.3|Final 1 Q21; Final 2 Q1|4|5|4|projection,basis
+orthcoords|Vector spaces|Orthogonal basis coefficients and subspace projection|6.3|Final 1 Q10,22; Final 2 Q28|3|5|3|projection,gram
+qr|Vector spaces|QR factorization|6.3|Assigned §6.3|4|2|5|gram,matrix
+eigen|Eigenvalues & dynamics|Characteristic polynomials and eigenvalues|5.1|Test 1 A16,18/B17; Final 1 Q27; Final 2 Q6|3|5|3|determinant
+eigenvector|Eigenvalues & dynamics|Eigenvectors and eigenspaces|5.1|Test 1 A17/B18; Final 2 Q15|3|5|3|eigen,rref
+diagonal|Eigenvalues & dynamics|Diagonalizability and construction of P and D|5.2|Test 2 A1/B1; Final 1 Q42–43|4|5|5|eigen,eigenvector,basis
+similar|Eigenvalues & dynamics|Similarity and invariants|5.2|Test 2 B2; Final 1 Q25; Final 2 Q12|3|5|2|diagonal
+powers|Eigenvalues & dynamics|Powers via diagonalization and eigencomponents|5.2, 5.5|Test 2 A2,4; Final 1 Q39|4|5|4|diagonal,matrix
+stochastic|Eigenvalues & dynamics|Stochasticity and regularity|5.5|Test 2 A3; Final 2 Q8|2|4|2|matrix
+markov|Eigenvalues & dynamics|Transition models and finite-time probabilities|5.5|Test 2 B4; Final 2 Q18|3|5|3|stochastic,matrix
+steady|Eigenvalues & dynamics|Steady states and long-run behavior|5.5|Test 2 A3/B3; Final 1 Q44|4|5|4|markov,solve
+complex|Complex numbers|Complex arithmetic, conjugation and modulus|9e 10.1–10.2; 12e Appendix B|Test 2 A7/B5; Final 1 Q40; Final 2 Q11|2|5|2|
+complexmatrix|Complex numbers|Matrices over the complex numbers|9e 10.1–10.2; 12e Appendix B|Test 2 A5; Final 2 Q30|3|4|3|complex,inverse
+polar|Complex numbers|Polar form, powers and roots|9e 10.3; 12e Appendix B|Test 2 A6/B6–7; Final 1 Q41|3|5|3|complex
+hill|Applications|Hill cipher encoding and decoding|Applications 10.13|Final 1 Q13; both assignments|3|3|3|matrix,inverse
+matlab|Applications|MATLAB notation and elementwise operations|Assessment supplemental|Test 1 A19/B19; Test 2 A21/B20|1|2|1|matrix
+orthmatrix|Applications|Orthogonal matrices|7.1 (sample-only)|Final 1 Q26|2|2|2|inverse,dot

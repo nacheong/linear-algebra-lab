@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+__pycache__/
+instance/
+*.sqlite*
+build/
+dist/
+*.spec
+linear-algebra-progress*.json
