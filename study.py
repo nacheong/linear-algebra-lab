@@ -12,7 +12,7 @@ from questions import CONCEPT_SKILLS, METHOD_SKILLS, RECOGNITION_SKILLS, SKILLS
 RNG = SystemRandom()
 RAPID = {"shape","classify","identity","invertible","axioms","subspace","span",
          "similar","stochastic","orthmatrix","matlab","complex"}
-MODES = ["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review","Concept Checks","Method Practice"]
+MODES = ["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review","Concept Checks","Method Practice","Assignment Practice"]
 PROFILES = {
     "33": [8,2,3,13,5,2,0],
     "44": [4,2,5,22,7,2,2],
@@ -106,6 +106,22 @@ def descriptor(key,stats=None,exam=False):
 def select(state,mode,filter_value=""):
     dt=now()
     stats=skill_stats(state,dt)
+    if mode == "Assignment Practice":
+        from assignment_bank import CATALOG
+        candidates = [(code, item) for code, item in CATALOG.items() if not stats[item["key"]]["suspended"]]
+        if filter_value.startswith("assignment:"):
+            candidates = [(code, item) for code, item in candidates if str(item["assignment"]) == filter_value.split(":",1)[1]]
+        elif filter_value.startswith("problem:"):
+            candidates = [(code, item) for code, item in candidates if str(code) == filter_value.split(":",1)[1]]
+        elif filter_value:
+            candidates = [(code, item) for code, item in candidates if item["key"] == filter_value or stats[item["key"]]["topic"] == filter_value]
+        if not candidates:
+            return None
+        attempts = Counter(-event["seed"] for event in state["history"] if event["seed"] < 0)
+        recent = {-event["seed"] for event in state["history"][-5:] if event["seed"] < 0}
+        available = [(code,item) for code,item in candidates if code not in recent] or candidates
+        code, item = max(available, key=lambda entry: -3*attempts[entry[0]] + (1-stats[entry[1]["key"]]["mastery"]) + RNG.random()*.4)
+        return dict(key=item["key"], seed=-code, level=SKILLS[item["key"]]["difficulty"], exam=False)
     candidates=[k for k, v in stats.items() if not v["suspended"]]
     recent=[event["key"] for event in state["history"][-5:]]
     if mode=="Smart Review" and CONCEPT_SKILLS.intersection(recent[-3:]):

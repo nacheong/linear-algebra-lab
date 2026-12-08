@@ -136,7 +136,11 @@ def practice_view(card):
     if card["revealed"]:
         obj["solutions"]=[part.solution(value) for part,value in zip(parts,card["answers"])]
         obj["gaps"]=list(dict.fromkeys(x for part in parts for x in (*part.used,*SKILLS[part.skill]["prereqs"])))
-        obj["source"]=SKILLS[card["spec"]["key"]]["source"]
+        if card["spec"]["seed"] < 0:
+            from assignment_bank import source
+            obj["source"] = source(-card["spec"]["seed"])
+        else:
+            obj["source"]=SKILLS[card["spec"]["key"]]["source"]
     return obj
 
 

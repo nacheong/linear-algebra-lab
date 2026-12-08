@@ -621,7 +621,7 @@ def options_for(part, r):
                           [*(value[:-1]),value[-1]+1],[*(value[:-1]),value[-1]-1],
                           [v+2 for v in value],[v+4 for v in value]]
         else:
-            value=value.T if ans.kind in ("basis","orthonormal") else value
+            value=value.T if ans.kind in ("basis","orthonormal","basis_subset","basis_extension") else value
             alternatives=[-value,value*2,value.T if value.rows==value.cols else value]
             for i in range(min(len(value),5)):
                 for offset in (1,-1):
@@ -657,6 +657,18 @@ def generate(key,seed,level=None,exam=False):
     skill=SKILLS[key]
     level=skill["difficulty"] if level is None else level
     r=Random(seed)
+    if seed < 0:
+        from assignment_bank import original
+        return original(key, -seed, p, r)
+    from expanded import EXPANDED, expanded
+    if key in EXPANDED:
+        intro, parts = expanded(key, r, level, p)
+        if exam:
+            # Expanded families assess one task per exam question.
+            parts = [next((part for part in reversed(parts) if part.skill == key), parts[-1])]
+            for item in parts:
+                item.options = options_for(item, r)
+        return intro, parts
     if key in CONCEPT_SKILLS:
         prompt, correct, distractors, rule, cue, explanation = concept(key, r)
         item = p(key, prompt, correct, rule, cue, "Compare each choice with the definition.",

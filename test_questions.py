@@ -31,7 +31,8 @@ def sweep(key):
                 assert ans.check(";".join(",".join(map(str,-ans.value[:,j])) for j in reversed(range(ans.value.cols))))
             elif ans.kind=="affine":
                 t=NAMES["t"]
-                assert ans.check(",".join(map(str,ans.value.subs(t,2*NAMES["u"]+1))))
+                # Reparameterize without collapsing t into another existing free variable.
+                assert ans.check(",".join(map(str,ans.value.subs(t,2*t+1))))
             elif ans.kind=="diagonal":
                 alt=ans.value[:,::-1]
                 assert ans.check(";".join(",".join(map(str,row)) for row in alt.tolist()))

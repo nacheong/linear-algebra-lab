@@ -61,3 +61,22 @@ The Concept Checks entries in the manifest add short recognition and definition 
 Method Practice adds a separate set of medium-difficulty questions about setup, decisions, and common mistakes. These sit alongside the longer calculation templates under the same source topics.
 
 The assessment reference is a mapping to original archetypes and methods. Specific assigned exercise wording and course marking rubrics were not reproduced. Sample-only MATLAB coverage focuses on core syntax. Hill-cipher coverage includes two-letter encode and decode blocks rather than the full unavailable Applications exercise set.
+
+## F26 assignment expansion
+
+The six user-supplied assignment answer-sheet HTML files provide 61 academic problems: 11, 12, 10, 7, 11, and 10 from Assignments 1 through 6 respectively. Assignment 2's two scantron-formatting questions are excluded. No account metadata, submission attempts, grades, downloaded scripts, or personal identifiers are retained. The mathematical data are transcribed in `assignment_bank.py` and can be practiced individually in Assignment Practice. Some source multiple-choice problems are reformatted as exact free responses or multipart tasks; answer-letter ordering and partial-credit rules are not replicated. Complex answers use a single complex expression. Answers are recomputed from the problem data, with numerical regression checks against the supplied reference answers where available.
+
+The expansion adds 24 randomized practice families in `expanded.py`, plus 25 definition/recognition stems across six new Concept Check categories and ten decision stems across three new Method Practice categories. There are now 99 skill categories: 68 main, 20 recognition, and 11 method categories. The fixed assignment questions share skill records with their corresponding main families rather than inflating the skill count with one category per source problem.
+
+| Assignment | Added or strengthened coverage |
+| --- | --- |
+| 1 | Rectangular systems and several independent parameters, row-operation traces, interpolation setup, trace identities, product entries and conformity. |
+| 2 | Full inverses, noncommutative matrix equations, inverse-product order, elementary matrices, consistency constraints, symmetric/skew-symmetric parameters and commuting matrices. |
+| 3 | Larger determinants and operation tracking, determinant-polynomial coefficients, adjugate rows, complete eigenspace bases, repeated-eigenvalue diagonalization and spectral powers. |
+| 4 | Ratio-based transition models, finite-time versus equilibrium probabilities, exact complex arithmetic and roots, complex eigenpairs and coefficient systems. |
+| 5 | Reverse interpolation, norm and cross-product identities, orthogonal residuals, nearest points, nonstandard identities/inverses, and closure in polynomial/matrix-defined sets. |
+| 6 | Explicit dependence, polynomial coordinates and basis tests, full subspace projections, full three/four-vector orthonormalization, basis extension/extraction, constrained matrix dimensions and rectangular fundamental spaces. |
+
+Additional textbook gaps addressed include §4.4 dependence witnesses, §4.5 reconstruction from coordinates, §4.6 basis extension, §4.8 selecting original-vector bases and dependency coefficients, and §6.3 complete orthogonal decompositions. Alternative valid bases and orthonormal bases are accepted. A selected-subset basis must actually use the original supplied vectors; a basis extension must retain independence with the supplied vectors. Projection tests check the residual against every spanning direction. Rectangular system tests reject missing or collapsed free parameters.
+
+Existing positive seeds are unchanged. Fixed assignment problems use stable negative seed identifiers (minus 100 times the assignment number minus the problem number), so exported progress can regenerate the same problem. Original assignment questions are accessed through Assignment Practice; new randomized main families also enter Topic Practice, Smart Review, and the existing topic-weighted exam pools. The 33/44-question blueprints and their exclusions remain in place. This expansion does not claim an exhaustive mapping of every textbook exercise or replace introductory explanations, geometric illustrations, or proof instruction.

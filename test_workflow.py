@@ -122,6 +122,30 @@ class Workflow(unittest.TestCase):
             self.assertEqual(len(submitted["solutions"]),int(profile))
         self.assertEqual(len(self.client.get("/api/status").json["exam_history"]),2)
 
+    def test_assignment_practice_filters_grades_and_preserves_history(self):
+        from assignment_bank import CATALOG
+        for assignment in range(1,7):
+            state=study.new_state()
+            spec=study.select(state,"Assignment Practice",f"assignment:{assignment}")
+            self.assertEqual(CATALOG[-spec["seed"]]["assignment"],assignment)
+        self.assertIsNone(study.select(study.new_state(),"Assignment Practice","problem:999"))
+        card=self.post("card/new",mode="Assignment Practice",filter="problem:609")
+        self.assertEqual(card["spec"]["seed"],-609)
+        self.assertEqual(len(card["parts"]),2)
+        self.assertNotIn("solutions",card)
+        _,parts=content(card["spec"])
+        answers=[part.answer.example() for part in parts]
+        saved=self.post("card/action",id=card["id"],action="reveal",answers=answers,confidence="confident")
+        self.assertTrue(all(part["correct"] for part in saved["solutions"]))
+        self.assertIn("Assignment 6",saved["source"])
+        self.post("card/rate",id=card["id"],ratings=["correct"]*len(parts))
+        exported=self.client.get("/api/export").json
+        self.assertEqual(exported["progress"]["history"][-1]["seed"],-609)
+        self.post("import",**exported)
+        self.assertEqual(self.client.get("/api/export").json,exported)
+        next_spec=study.select(exported["progress"],"Assignment Practice","assignment:6")
+        self.assertNotEqual(next_spec["seed"],-609)
+
 
 if __name__=="__main__":
     unittest.main()

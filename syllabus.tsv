@@ -65,3 +65,36 @@ step_diagonal|Eigenvalues & dynamics|Sequencing eigenvectors and diagonalization
 step_markov|Eigenvalues & dynamics|Setting up transitions and steady states|5.5|Anton & Kaul 12e, §5.5; Test 2 A3; Final 1 Q44|3|3|1|quick_stochastic
 step_determinant|Determinants|Tracking row operations in determinants|2.2|Anton & Kaul 12e, §2.2; Test 1 A11|2|3|1|
 step_complex_roots|Complex numbers|Sequencing complex root calculations|9e 10.3; 12e Appendix B|Online §10.3; Test 2 B7; Final 1 Q41|3|3|1|quick_conjugate
+wide_solve|Systems & matrices|Rectangular systems with multiple free parameters|1.2, 1.6|F26 Assignment 1 Q2–5; textbook §§1.2, 4.6|3|5|6|rref,classify
+inverse_full|Systems & matrices|Full inverse by augmented row reduction|1.5|F26 Assignment 2 Q6–8; textbook §1.5|3|4|5|rref,inverse
+interpolation_setup|Systems & matrices|Building and solving an interpolation system|1.1, 1.2|F26 Assignment 1 Q6,11|3|4|4|matrix,solve
+trace_products|Systems & matrices|Trace laws and entries of matrix products|1.3|F26 Assignment 1 Q8–10|3|4|4|matrix,shape
+matrix_equation|Systems & matrices|Solving noncommutative matrix equations|1.4|F26 Assignment 2 Q1,3–5|4|5|4|inverse,matrix
+matrix_structure|Systems & matrices|Symmetric, skew-symmetric and commuting parameters|1.7|F26 Assignment 2 Q11–12|3|4|4|identity,matrix
+det_reduction|Determinants|Four- and five-row determinants with operation tracking|2.1–2.2|F26 Assignment 3 Q1–4|3|5|5|determinant,elementary
+eigenspace_full|Eigenvalues & dynamics|Complete eigenspace bases and repeated eigenvalues|5.1–5.2|F26 Assignment 3 Q6–9|4|5|5|eigenvector,fundamental
+complex_eigen|Complex numbers|Complex eigenpairs in dynamical systems|5.1; 9e 10.1–10.2|F26 Assignment 4 Q6|3|4|3|complex,matrix
+reverse_interpolate|Euclidean geometry|Recovering an endpoint from a fractional displacement|3.1|F26 Assignment 5 Q1|2|4|3|interpolate
+dot_reasoning|Euclidean geometry|Norm identities and dot-product reasoning|3.2|F26 Assignment 5 Q2|3|4|3|dot
+cross_reasoning|Euclidean geometry|Bilinearity and orientation of cross products|3.5|F26 Assignment 5 Q7|3|4|3|cross
+orth_decompose|Euclidean geometry|Parallel and perpendicular vector components|3.3|F26 Assignment 5 Q3; textbook §6.3|3|5|4|projection
+nearest_point|Euclidean geometry|Closest points on lines and planes|3.3–3.4|F26 Assignment 5 Q4|3|4|4|projection,plane
+axioms_full|Vector spaces|Nonstandard operations, identities, inverses and closure|4.1|F26 Assignment 5 Q8; textbook §4.1|3|5|5|axioms
+closure_reasoning|Vector spaces|Closure in polynomial, matrix and eigenvector-defined sets|4.1–4.3|F26 Assignment 5 Q9–10|3|5|3|subspace
+dependence_relation|Vector spaces|Constructing explicit linear dependence relations|4.4|F26 Assignment 6 Q1; textbook §4.4 Q9,22|3|5|5|independent,solve
+basis_extend|Vector spaces|Extending independent sets to bases|4.5–4.6|F26 Assignment 6 Q6; textbook §4.6 Q15|3|5|4|independent,dimension
+basis_extract|Vector spaces|Extracting original-vector bases and dependency coefficients|4.6, 4.8|F26 Assignment 6 Q9; textbook §4.8 Q17,19|4|5|6|fundamental,coordinates
+coordinates_reverse|Vector spaces|Reconstructing polynomials and matrices from coordinates|4.5|F26 Assignment 6 Q2–3; textbook §4.5 Q27|3|4|4|coordinates
+dimension_structure|Vector spaces|Dimensions from constraints on matrix entries|4.6|F26 Assignment 6 Q8; textbook §4.6 Q9|3|5|3|dimension
+fundamental_rect|Vector spaces|Rectangular fundamental spaces and varied ranks|4.8–4.9|F26 Assignment 6 Q9–10; textbook §4.8|4|5|6|rref,dimension
+gram_full|Vector spaces|Full three- and four-vector Gram–Schmidt|6.3|F26 Assignment 6 Q5; textbook §6.3 Q29,31|4|5|8|gram,projection
+projection_full|Vector spaces|Full subspace projections and orthogonal decomposition|3.3, 6.3|F26 Assignment 6 Q4; textbook §6.3 Q23,35|4|5|6|projection,solve
+quick_independence|Vector spaces|Dependence witnesses and independence traps|4.4|F26 Assignment 6 Q1; textbook §4.4|1|3|1|
+quick_coordinates|Vector spaces|Coordinate meaning, order and uniqueness|4.5|F26 Assignment 6 Q2; textbook §4.5|1|3|1|
+quick_dimension|Vector spaces|Basis size, extension and redundancy|4.6|F26 Assignment 6 Q3,6; textbook §4.6|1|3|1|
+quick_projection|Euclidean geometry|Projection conditions and orthogonal residuals|3.3, 6.3|F26 Assignments 5 Q3, 6 Q4; textbook §6.3|1|3|1|
+quick_axioms|Vector spaces|Axiom checking under nonstandard operations|4.1|F26 Assignment 5 Q8–10; textbook §4.1|1|3|1|
+quick_eigenspace|Eigenvalues & dynamics|Eigenvectors versus eigenspaces and multiplicity|5.1–5.2|F26 Assignment 3 Q8–9; textbook §§5.1–5.2|1|3|1|
+step_basis|Vector spaces|Choosing basis extension and extraction strategies|4.5–4.8|F26 Assignment 6 Q3,6,9; textbook §§4.5–4.8|3|3|1|quick_dimension,quick_basis
+step_dependence|Vector spaces|Building coefficient systems and dependence witnesses|4.3–4.4|F26 Assignment 6 Q1; textbook §4.4|3|3|1|quick_independence
+step_inverse|Systems & matrices|Inverse order and augmented-matrix decisions|1.4–1.5|F26 Assignment 2 Q1,4,7–8|3|3|1|quick_inverse

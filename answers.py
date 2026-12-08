@@ -120,13 +120,15 @@ class Answer:
         if isinstance(self.value, s.MatrixBase):
             if self.kind in ("vector", "eigenvector", "affine", "plane"):
                 return ",".join(map(str, self.value))
-            matrix = self.value.T if self.kind in ("basis", "orthonormal") else self.value
+            matrix = self.value.T if self.kind in ("basis", "orthonormal", "basis_subset", "basis_extension") else self.value
             return "; ".join(",".join(map(str, row)) for row in matrix.tolist())
         return str(self.value)
 
     @property
     def placeholder(self):
         return {"matrix": "Rows: a,b; c,d", "basis": "Vectors: a,b; c,d",
+                "basis_subset": "Selected original vectors: a,b; c,d",
+                "basis_extension": "Additional vectors: a,b; c,d",
                 "orthonormal": "Vectors: a,b; c,d", "eigenvector": "Components: a,b",
                 "vector": "Components separated by commas", "plane": "Coefficients: a,b,c,d",
                 "line": "Point; direction (each a comma-separated vector)",
@@ -160,7 +162,7 @@ class Answer:
             if kind == "vector":
                 return equal(given, expected)
             if kind == "eigenvector":
-                return any(given) and all(x.is_real for x in given) and equal(self.context * given, s.zeros(given.rows, 1))
+                return any(given) and all(x.is_real for x in given) and equal(self.context * given, s.zeros(self.context.rows, 1))
             A, b = self.context
             if given.free_symbols - {NAMES[name] for name in ("t", "u", "v")} or not equal(A * given, b):
                 return False
@@ -172,10 +174,17 @@ class Answer:
                 return A.rank() == A.cols
             coefficients = given.jacobian(params)
             return not coefficients.free_symbols and coefficients.rank() == A.cols - A.rank()
-        if kind in ("basis", "orthonormal"):
+        if kind == "basis_extension":
+            given = array(text, columns=True)
+            return (given.shape == expected.shape and not given.free_symbols
+                    and all(x.is_real for x in given)
+                    and self.context.row_join(given).rank() == self.context.rows)
+        if kind in ("basis", "orthonormal", "basis_subset"):
             given = array(text, columns=True)
             return (given.rows == expected.rows and given.cols == expected.cols and not given.free_symbols
                     and all(x.is_real for x in given) and given.rank() == expected.cols and given.row_join(expected).rank() == expected.cols
+                    and (kind != "basis_subset" or all(any(equal(given[:,j], self.context[:,i])
+                         for i in range(self.context.cols)) for j in range(given.cols)))
                     and (kind != "orthonormal" or equal(given.T * given, s.eye(given.cols))))
         if kind == "plane":
             given = vector(text)

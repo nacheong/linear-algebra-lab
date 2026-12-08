@@ -1,9 +1,9 @@
 "use strict";
 const main=document.querySelector("#main"), nav=document.querySelector("#navigation");
 const dialog=document.querySelector("#dialog"), toast=document.querySelector("#toast");
-const modes=["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review","Concept Checks","Method Practice"];
+const modes=["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review","Concept Checks","Method Practice","Assignment Practice"];
 const views=["Mastery","History","Settings"];
-const icons=["◈","+","▤","◎","◷","≋","✓","≡","▥","◴"];
+const icons=["◈","+","▤","◎","◷","≋","✓","≡","▧","▥","◴"];
 const themeQuery=matchMedia("(prefers-color-scheme: dark)");
 let draftRequest=Promise.resolve();
 let state, card, exam, page="Smart Review", filter="", timer, pending, busy=false, examOpened=0;
@@ -94,6 +94,12 @@ function solution(obj,value) {
     <h3>Principle</h3><p>${math(obj.principle)}</p>${obj.mistake?`<h3>Common mistake</h3><p>${math(obj.mistake)}</p>`:""}</details>`;
 }
 function modeOptions() {
+  if(page==="Assignment Practice") {
+    const assignments=Array.from({length:6},(_,i)=>["assignment:"+(i+1),"Assignment "+(i+1)]);
+    const counts=[11,12,10,7,11,10];
+    const problems=counts.flatMap((count,i)=>Array.from({length:count},(_,q)=>["problem:"+(100*(i+1)+q+1),"Assignment "+(i+1)+" · Problem "+(q+1)]));
+    return `<select id="topicFilter" aria-label="Assignment or problem"><option value="">All assignments</option><optgroup label="Assignments">${opts(assignments,filter)}</optgroup><optgroup label="Specific problems">${opts(problems,filter)}</optgroup></select>`;
+  }
   const topics=state.topics.map(name=>[name,name]);
   const skills=state.skills.map(skill=>[skill.id,skill.title]);
   const chapters=[1,2,3,4,5,6,7,10].map(n=>["chapter:"+n,"Chapter "+n]);
@@ -107,9 +113,10 @@ function practice() {
     "Weakness Review":"Work on missed concepts and prerequisite gaps.",
     "Rapid Review":"Practice definitions, conceptual traps, and short questions.",
     "Concept Checks":"Reinforce key definitions and recognize examples in seconds.",
-    "Method Practice":"Choose the next step or diagnose a mistake without doing the full calculation."};
+    "Method Practice":"Choose the next step or diagnose a mistake without doing the full calculation.",
+    "Assignment Practice":"Work through the 61 source problems from Assignments 1–6, with exact answers and explanations."};
   let html=title(page,descriptions[page]);
-  if(page==="Topic Practice") html+=`<div class="skill-filter">${modeOptions()}</div>`;
+  if(page==="Topic Practice"||page==="Assignment Practice") html+=`<div class="skill-filter">${modeOptions()}</div>`;
   if(!card) {
     main.innerHTML=html+`<section class="panel"><p>${page==="Learn New Material"?"Every active skill in this mode has a direct attempt.":"No questions are available for this selection."}</p></section>`;
     return;
@@ -195,6 +202,7 @@ async function switchPage(name) {
   if(page==="Exam Simulation"&&exam&&!exam.submitted&&main.querySelector(".exam-map")) await saveExam(exam.index,false);
   const previous=page;
   page=name;
+  if(name!==previous) filter="";
   await refresh();
   if(modes.includes(name)&&name!=="Exam Simulation") {
     const replace=name!==previous&&card?.mode!==name;

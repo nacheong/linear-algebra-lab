@@ -18,6 +18,8 @@ The executable includes its runtime and math fonts. It serves the HTML over a lo
 - Independent success on an integrated problem can add decaying evidence for an exercised prerequisite. The mastery view keeps that evidence separate from direct reviews. When a part goes wrong, select the prerequisite where you got stuck to prioritize it in Weakness Review.
 - Use **Concept Checks** to catch up on lecture definitions with short, single-choice questions. These cards also appear in Rapid Review and occasionally in Smart Review. Each concept has its own review history.
 - Use **Method Practice** to choose the next step in common exam problems or diagnose a mistake. The explanations show why that step works. Full calculations are available in Topic Practice.
+- Use **Assignment Practice** for the 61 academic problems from F26 Assignments 1–6. Choose an assignment or a specific problem in the selector. The original numerical data are retained; some multiple-choice tasks use exact free answers instead, complex answers use one expression such as `1/2+3i`, and scantron-formatting questions are omitted. Worked solutions accompany every problem. Review records use the underlying mathematical skill.
+- The expanded bank has **99 skill categories**: 68 main practice families, 20 Concept Checks, and 11 Method Practice categories. New families include rectangular systems with several free parameters, complete inverse calculations, basis extraction and extension, repeated-eigenvalue eigenspaces, full three- and four-vector Gram–Schmidt, and subspace projections with orthogonal residuals. Use Topic Practice to select these directly; they also participate in Smart Review.
 - Use **Topic Practice** to choose a chapter, topic, or individual skill. **Mastery** shows direct reviews, inferred evidence, memory estimates, dates, and links to each skill’s prerequisites and dependents.
 - **Exam Simulation** offers 33- and 44-question cumulative forms. Feedback appears after submission. A running exam is saved locally, and the timer continues from the original start time if you resume it.
 
@@ -47,6 +49,14 @@ npm ci
 .venv/bin/python app.py
 ```
 
+After setup, you can also double-click `Start Linear Algebra Lab.command` to launch on macOS. Keep its Terminal window open during study.
+
+Run the generator, assignment-answer, and workflow checks with:
+
+```bash
+.venv/bin/python -m unittest test_questions test_workflow test_expanded -v
+```
+
 ### Windows
 
 From this directory in PowerShell with Python 3.12 and Node.js 22.12 or later installed:
@@ -61,7 +71,7 @@ npm ci
 Source-mode progress is stored in `instance/progress.sqlite`. Set `LINEAR_ALGEBRA_DB` to choose a different SQLite path. Optional flags are `--port 8765` and `--no-browser`.
 
 ```powershell
-./.venv/Scripts/python -m unittest test_questions test_workflow -v
+./.venv/Scripts/python -m unittest test_questions test_workflow test_expanded -v
 ./.venv/Scripts/python -m pip install pyinstaller
 ./.venv/Scripts/python -m PyInstaller --noconfirm --onefile --name "Linear Algebra Lab" --add-data "web;web" --add-data "syllabus.tsv;." --add-data "node_modules/katex/dist;katex" app.py
 ```
@@ -71,3 +81,5 @@ Source-mode progress is stored in `instance/progress.sqlite`. Set `LINEAR_ALGEBR
 [Course analysis](COVERAGE.md) summarizes the assessment archetypes and edition crosswalk. [The coverage manifest](syllabus.tsv) maps each skill to sources, estimated emphasis, difficulty, prerequisites, and its generator dispatch key.
 
 The app covers the identified course sections with original practice templates. It does not reproduce every assigned exercise or every multiple-statement permutation. The supplied standard-edition textbook lacks the Applications §10.13 exercise text, so Hill-cipher coverage is based on the sample final and standard modular-matrix methods. Proof prose is self-graded against a worked justification. Numerical verification accepts the documented expression grammar. Full point recovery for the 33-question sample’s half-credit distractors is not modeled. The 44-question sample does not print a duration, so the app uses 120 minutes for that form. Difficulty changes most substantially on the matrix-size and integrated eigenvalue/dynamics families. Mastery and readiness are study estimates, not predicted exam grades.
+
+Assignment Practice preserves the supplied academic problem data in `assignment_bank.py`; account details, marks, submission history, and downloaded HTML scripts are not included. `expanded.py` contains independently generated variants for broader practice. New skills have separate review records; existing seeds and study history keep their previous meanings. The learning modes provide explanations and practice, rather than a complete textbook replacement.
