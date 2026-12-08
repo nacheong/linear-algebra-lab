@@ -16,6 +16,8 @@ The executable includes its runtime and math fonts. It serves the HTML over a lo
 - Enter an answer or solve in scratch work. Pick **Confident**, **Unsure**, or **Unable to solve** before revealing the answer.
 - For ordinary practice, request equations and any of the three hints individually. The app records which aids you used. After reveal, correct the suggested outcome if appropriate and grade each part.
 - Independent success on an integrated problem can add decaying evidence for an exercised prerequisite. The mastery view keeps that evidence separate from direct reviews. When a part goes wrong, select the prerequisite where you got stuck to prioritize it in Weakness Review.
+- Use **Concept Checks** to catch up on lecture definitions with short, single-choice questions. These cards also appear in Rapid Review and occasionally in Smart Review. Each concept has its own review history.
+- Use **Method Practice** to choose the next step in common exam problems or diagnose a mistake. The explanations show why that step works. Full calculations are available in Topic Practice.
 - Use **Topic Practice** to choose a chapter, topic, or individual skill. **Mastery** shows direct reviews, inferred evidence, memory estimates, dates, and links to each skill’s prerequisites and dependents.
 - **Exam Simulation** offers 33- and 44-question cumulative forms. Feedback appears after submission. A running exam is saved locally, and the timer continues from the original start time if you resume it.
 

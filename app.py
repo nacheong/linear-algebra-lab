@@ -15,7 +15,7 @@ import webbrowser
 from flask import Flask, abort, jsonify, request, send_from_directory
 from werkzeug.serving import make_server
 
-from questions import ROOT, SKILLS, generate
+from questions import CONCEPT_SKILLS, ROOT, SKILLS, generate
 import study
 
 if getattr(sys,"frozen",False):
@@ -154,6 +154,13 @@ def active(state,data):
     return card
 
 
+def question_signature(spec):
+    intro, parts=content(spec)
+    if spec["key"] in CONCEPT_SKILLS:
+        return intro, [(part.prompt, frozenset(part.options)) for part in parts]
+    return intro, [part.prompt for part in parts]
+
+
 @app.post("/api/card/new")
 def new_card():
     data=body()
@@ -170,12 +177,9 @@ def new_card():
             spec=study.descriptor(requested) if requested else study.select(state,mode,data.get("filter",""))
             if not spec:
                 return dict(empty=True)
-            intro,parts=content(spec)
+            signature=question_signature(spec)
             history=state["history"][-30:]
-            repeated=any((intro,[p.prompt for p in parts]) ==
-                         (other_intro,[p.prompt for p in other_parts])
-                         for e in history if e["key"]==spec["key"]
-                         for other_intro,other_parts in [content({f:e[f] for f in ("key","seed","level","exam")})])
+            repeated=any(signature==question_signature(e) for e in history if e["key"]==spec["key"])
             if not repeated:
                 break
         state["card"]=dict(id=uuid.uuid4().hex,spec=spec,mode=mode,start=study.stamp(),hints=0,

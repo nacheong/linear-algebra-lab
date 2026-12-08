@@ -7,17 +7,17 @@ import re
 
 from fsrs import Card, Rating, Scheduler
 
-from questions import SKILLS
+from questions import CONCEPT_SKILLS, METHOD_SKILLS, RECOGNITION_SKILLS, SKILLS
 
 RNG = SystemRandom()
 RAPID = {"shape","classify","identity","invertible","axioms","subspace","span",
          "similar","stochastic","orthmatrix","matlab","complex"}
-MODES = ["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review"]
+MODES = ["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review","Concept Checks","Method Practice"]
 PROFILES = {
     "33": [8,2,3,13,5,2,0],
     "44": [4,2,5,22,7,2,2],
 }
-EXCLUDE_FROM_EXAMS = {"cramer", "qr", "matlab"}
+EXCLUDE_FROM_EXAMS = CONCEPT_SKILLS | {"cramer", "qr", "matlab"}
 TOPICS = list(dict.fromkeys(skill["topic"] for skill in SKILLS.values()))
 ADAPTIVE = {"eigen","eigenvector","diagonal","powers","markov","steady"}
 
@@ -107,12 +107,19 @@ def select(state,mode,filter_value=""):
     dt=now()
     stats=skill_stats(state,dt)
     candidates=[k for k, v in stats.items() if not v["suspended"]]
+    recent=[event["key"] for event in state["history"][-5:]]
+    if mode=="Smart Review" and CONCEPT_SKILLS.intersection(recent[-3:]):
+        candidates=[k for k in candidates if k not in CONCEPT_SKILLS] or candidates
     if mode=="Topic Practice" and filter_value:
         candidates=[k for k in candidates if k==filter_value or stats[k]["topic"]==filter_value
                     or (filter_value.startswith("chapter:") and filter_value.split(":",1)[1] in
                         re.findall(r"(?<![\w.])(\d+)\.\d+",stats[k]["section"]))]
     elif mode=="Rapid Review":
-        candidates=[k for k in candidates if k in RAPID]
+        candidates=[k for k in candidates if k in RAPID or k in RECOGNITION_SKILLS]
+    elif mode=="Concept Checks":
+        candidates=[k for k in candidates if k in RECOGNITION_SKILLS]
+    elif mode=="Method Practice":
+        candidates=[k for k in candidates if k in METHOD_SKILLS]
     elif mode=="Learn New Material":
         candidates=[k for k in candidates if not stats[k]["direct"]]
         ready=[k for k in candidates if not any(p in candidates for p in stats[k]["prereqs"])]
@@ -123,7 +130,6 @@ def select(state,mode,filter_value=""):
         candidates=weak or candidates
     if not candidates:
         return None
-    recent=[event["key"] for event in state["history"][-5:]]
     used_today=sum(event["seconds"] for event in state["history"] if date(event["at"]).astimezone().date()==dt.astimezone().date())
     remaining=max(1,state["settings"]["minutes"]-used_today/60)
     deadline=state["settings"]["exam_date"]
@@ -140,6 +146,8 @@ def select(state,mode,filter_value=""):
         value+=2.6 if v["focus"] else 0
         value+=.45*min(3,v["failure_streak"])+.35*min(3,v["wrong_confident"])
         value+=1-r if r is not None else 0
+        if k in CONCEPT_SKILLS and mode=="Rapid Review":
+            value+=.6
         # Indirect evidence decays and only defers an eventual direct check.
         value-=.55*min(2,v["inferred"])
         if days is not None and 0<=days<=16:

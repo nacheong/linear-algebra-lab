@@ -43,3 +43,25 @@ polar|Complex numbers|Polar form, powers and roots|9e 10.3; 12e Appendix B|Test 
 hill|Applications|Hill cipher encoding and decoding|Applications 10.13|Final 1 Q13; both assignments|3|3|3|matrix,inverse
 matlab|Applications|MATLAB notation and elementwise operations|Assessment supplemental|Test 1 A19/B19; Test 2 A21/B20|1|2|1|matrix
 orthmatrix|Applications|Orthogonal matrices|7.1 (sample-only)|Final 1 Q26|2|2|2|inverse,dot
+quick_rref|Systems & matrices|Recognizing reduced row echelon form|1.2|Anton & Kaul 12e, pp. 11–12; Test 1 A1|1|2|1|
+quick_homogeneous|Systems & matrices|Homogeneous systems and the trivial solution|1.2|Anton & Kaul 12e, §1.2|1|2|1|
+quick_pivots|Systems & matrices|Pivot variables, free variables, and contradictions|1.2|Anton & Kaul 12e, §1.2|1|2|1|
+quick_inverse|Determinants|Recognizing invertibility and singularity|1.4, 2.3|Anton & Kaul 12e, §§1.4, 2.3|1|2|1|
+quick_orthogonal|Euclidean geometry|Orthogonality and zero dot products|3.3|Anton & Kaul 12e, p. 173, Definition 1|1|2|1|
+quick_normal|Euclidean geometry|Normals to planes|3.3|Anton & Kaul 12e, §3.3|1|2|1|
+quick_span|Vector spaces|What a span contains|4.3|Anton & Kaul 12e, §4.3|1|2|1|
+quick_subspace|Vector spaces|Subspace and closure definitions|4.2|Anton & Kaul 12e, §4.2|1|2|1|
+quick_basis|Vector spaces|Basis and dimension definitions|4.5, 4.6|Anton & Kaul 12e, §§4.5–4.6|1|2|1|
+quick_rank|Vector spaces|Rank, nullity, pivots and free variables|4.8, 4.9|Anton & Kaul 12e, §§4.8–4.9|1|2|1|
+quick_eigenvector|Eigenvalues & dynamics|What counts as an eigenvector|5.1|Anton & Kaul 12e, §5.1|1|2|1|
+quick_diagonal|Eigenvalues & dynamics|What diagonalization requires|5.2|Anton & Kaul 12e, §5.2|1|2|1|
+quick_stochastic|Eigenvalues & dynamics|Transition columns and steady states|5.5|Anton & Kaul 12e, §5.5|1|2|1|
+quick_conjugate|Complex numbers|Conjugates, real parts, and modulus|9e 10.2; 12e Appendix B|Anton & Kaul 12e, Appendix B; online §10.2|1|2|1|
+step_gram|Vector spaces|Gram–Schmidt decisions and order|6.3|Anton & Kaul 12e, §6.3; Final 1 Q21; Final 2 Q1|3|3|1|quick_orthogonal,quick_span
+step_elimination|Systems & matrices|Choosing a row operation or free parameter|1.2|Anton & Kaul 12e, §1.2; Test 1 A1–2|2|3|1|quick_rref,quick_pivots
+step_spaces|Vector spaces|Selecting row, column and null-space bases|4.8|Anton & Kaul 12e, §4.8; Final 1 Q15; Final 2 Q23|3|3|1|quick_rank,quick_basis
+step_projection|Euclidean geometry|Choosing an orthogonal projection strategy|3.3, 6.3|Anton & Kaul 12e, §§3.3, 6.3; Final 1 Q10|3|3|1|quick_orthogonal,quick_basis
+step_diagonal|Eigenvalues & dynamics|Sequencing eigenvectors and diagonalization|5.1, 5.2|Anton & Kaul 12e, §§5.1–5.2; Test 2 A1; Final 1 Q42|3|3|1|quick_eigenvector,quick_diagonal
+step_markov|Eigenvalues & dynamics|Setting up transitions and steady states|5.5|Anton & Kaul 12e, §5.5; Test 2 A3; Final 1 Q44|3|3|1|quick_stochastic
+step_determinant|Determinants|Tracking row operations in determinants|2.2|Anton & Kaul 12e, §2.2; Test 1 A11|2|3|1|
+step_complex_roots|Complex numbers|Sequencing complex root calculations|9e 10.3; 12e Appendix B|Online §10.3; Test 2 B7; Final 1 Q41|3|3|1|quick_conjugate

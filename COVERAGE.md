@@ -56,4 +56,8 @@ Common forms include compute a scalar or matrix, select a valid basis or equatio
 
 The coverage manifest groups closely related subtopics and labels source references using A and B for the two forms of each test, with Final 1 and Final 2 referring to the 44- and 33-item samples. A row’s ID identifies its generator in `questions.py`. The prerequisite column defines the directed graph used for learning order and remediation. Generator parts independently list the prerequisites exercised by the specific question. For example, selecting an eigenvector with a supplied eigenvalue exercises elimination without demonstrating characteristic-polynomial calculation.
 
+The Concept Checks entries in the manifest add short recognition and definition questions drawn from the textbook. They have separate skill records and do not change the simulation blueprints.
+
+Method Practice adds a separate set of medium-difficulty questions about setup, decisions, and common mistakes. These sit alongside the longer calculation templates under the same source topics.
+
 The assessment reference is a mapping to original archetypes and methods. Specific assigned exercise wording and course marking rubrics were not reproduced. Sample-only MATLAB coverage focuses on core syntax. Hill-cipher coverage includes two-letter encode and decode blocks rather than the full unavailable Applications exercise set.

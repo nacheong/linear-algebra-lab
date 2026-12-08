@@ -8,6 +8,8 @@ import sympy as s
 
 from answers import Answer, T, X, equal, latex as L, math as M
 
+from concepts import concept
+
 ROOT = Path(__file__).resolve().parent
 SKILLS = {}
 with (ROOT / "syllabus.tsv").open(encoding="utf-8-sig") as file:
@@ -16,6 +18,11 @@ with (ROOT / "syllabus.tsv").open(encoding="utf-8-sig") as file:
         SKILLS[k] = dict(id=k, topic=topic, title=title, section=section, source=source,
                         difficulty=int(difficulty), weight=int(weight), minutes=int(minutes),
                         prereqs=prereqs.split(",") if prereqs else [])
+
+
+METHOD_SKILLS = frozenset(key for key in SKILLS if key.startswith("step_"))
+RECOGNITION_SKILLS = frozenset(key for key in SKILLS if key.startswith("quick_"))
+CONCEPT_SKILLS = METHOD_SKILLS | RECOGNITION_SKILLS
 
 
 @dataclass
@@ -650,6 +657,12 @@ def generate(key,seed,level=None,exam=False):
     skill=SKILLS[key]
     level=skill["difficulty"] if level is None else level
     r=Random(seed)
+    if key in CONCEPT_SKILLS:
+        prompt, correct, distractors, rule, cue, explanation = concept(key, r)
+        item = p(key, prompt, correct, rule, cue, "Compare each choice with the definition.",
+                 [explanation], "", kind="text", choices=distractors)
+        item.options = options_for(item, r)
+        return "", [item]
     group=skill["topic"]
     alternate=variation(key,r,level) if r.randrange(3)==0 else None
     if alternate is not None:

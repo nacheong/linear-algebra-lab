@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from app import app, content, transaction
+from questions import CONCEPT_SKILLS, METHOD_SKILLS, RECOGNITION_SKILLS
 import study
 
 
@@ -63,6 +64,42 @@ class Workflow(unittest.TestCase):
         self.assertEqual(stats["diagonal"]["wrong_confident"],1)
         self.assertEqual(study.select(state,"Weakness Review")["key"],"eigenvector")
 
+    def test_concept_review_records_only_recognition_skill(self):
+        card=self.post("card/new",mode="Concept Checks")
+        key=card["spec"]["key"]
+        self.assertIn(key,RECOGNITION_SKILLS)
+        self.assertEqual(card["spec"]["level"],1)
+        self.assertNotIn("solutions",card)
+        _,(part,)=content(card["spec"])
+        saved=self.post("card/action",id=card["id"],action="reveal",
+                        answers=[part.answer.shown()],confidence="confident")
+        self.assertTrue(saved["solutions"][0]["correct"])
+        self.post("card/rate",id=card["id"],ratings=["correct"])
+        dashboard=self.client.get("/api/status").json
+        self.assertEqual(dashboard["history"][0]["parts"][0]["skill"],key)
+        self.assertEqual(dashboard["history"][0]["parts"][0]["kind"],"conceptual")
+        self.assertEqual(dashboard["tested"],1)
+        self.assertEqual(self.client.get("/api/export").json["progress"]["skills"][key]["conceptual_ok"],1)
+        card=self.post("card/new",mode="Smart Review")
+        self.assertNotIn(card["spec"]["key"],CONCEPT_SKILLS)
+
+    def test_method_practice_explains_and_records_next_step(self):
+        card=self.post("card/new",mode="Method Practice",skill="step_gram")
+        self.assertIn(card["spec"]["key"],METHOD_SKILLS)
+        self.assertEqual(card["spec"]["level"],3)
+        self.assertNotIn("solutions",card)
+        _,(part,)=content(card["spec"])
+        self.assertIn(part.answer.shown(),card["parts"][0]["options"])
+        revealed=self.post("card/action",id=card["id"],action="reveal",
+                           answers=[part.answer.shown()],confidence="confident")
+        self.assertTrue(revealed["solutions"][0]["correct"])
+        self.assertTrue(revealed["solutions"][0]["steps"][0])
+        self.post("card/rate",id=card["id"],ratings=["correct"])
+        saved=self.client.get("/api/export").json["progress"]["skills"]
+        self.assertEqual(saved["step_gram"]["conceptual_ok"],1)
+        self.assertNotIn("gram",saved)
+        self.assertIn(study.select(study.new_state(),"Method Practice")["key"],METHOD_SKILLS)
+
     def test_equations_and_exam_submission(self):
         card=self.post("card/new",mode="Topic Practice",skill="projection")
         aid=self.post("card/action",id=card["id"],action="equations",answers=[""])
@@ -73,6 +110,7 @@ class Workflow(unittest.TestCase):
             self.assertEqual(len(exam["cards"]),int(profile))
             self.assertIsNone(exam["solutions"])
             for item in exam["cards"]:
+                self.assertNotIn(item["spec"]["key"],CONCEPT_SKILLS)
                 self.assertTrue(all(len(part["options"])>=2 for part in item["parts"]))
             item=exam["cards"][0]
             _,parts=content(item["spec"])

@@ -1,11 +1,12 @@
 """Seed sweeps and independent constraints for generated answers."""
 from concurrent.futures import ProcessPoolExecutor
 import os
+import re
 import unittest
 
 import sympy as s
 
-from questions import SKILLS, generate
+from questions import CONCEPT_SKILLS, SKILLS, generate
 from answers import NAMES, equal
 
 
@@ -14,7 +15,7 @@ def sweep(key):
     for seed in range(int(os.environ.get("LAB_TEST_SEEDS","240"))):
         level=2+seed%4
         intro,parts=generate(key,seed,level,seed%8==0)
-        variants.add((intro,tuple(p.prompt for p in parts)))
+        variants.add((intro,tuple((p.prompt,frozenset(p.options) if key in CONCEPT_SKILLS else None) for p in parts)))
         for part in parts:
             ans=part.answer
             assert part.equations and part.steps and part.first, (key,seed)
@@ -46,6 +47,24 @@ class Generators(unittest.TestCase):
     def test_seed_sweeps(self):
         with ProcessPoolExecutor(max_workers=4) as workers:
             list(workers.map(sweep,SKILLS))
+
+    def test_concept_matrix_and_vector_choices(self):
+        def matrix(rendered):
+            body = re.search(r"\\begin\{matrix\}(.*?)\\end\{matrix\}", rendered)[1]
+            return s.Matrix([[int(x) for x in row.split("&")] for row in body.split(r"\\")])
+
+        checked_vectors=0
+        for seed in range(240):
+            _,(question,)=generate("quick_rref",seed)
+            valid=[option for option in question.options if matrix(option).rref()[0]==matrix(option)]
+            self.assertEqual(valid,[question.answer.shown()])
+            _,(question,)=generate("quick_orthogonal",seed)
+            if "Which vector is orthogonal to" in question.prompt:
+                u=matrix(question.prompt)
+                valid=[option for option in question.options if u.dot(matrix(option))==0]
+                self.assertEqual(valid,[question.answer.shown()])
+                checked_vectors+=1
+        self.assertGreater(checked_vectors,0)
 
     def test_graph_is_acyclic(self):
         def visit(key,ancestors):

@@ -1,9 +1,9 @@
 "use strict";
 const main=document.querySelector("#main"), nav=document.querySelector("#navigation");
 const dialog=document.querySelector("#dialog"), toast=document.querySelector("#toast");
-const modes=["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review"];
+const modes=["Smart Review","Learn New Material","Topic Practice","Weakness Review","Exam Simulation","Rapid Review","Concept Checks","Method Practice"];
 const views=["Mastery","History","Settings"];
-const icons=["◈","+","▤","◎","◷","≋","▥","◴"];
+const icons=["◈","+","▤","◎","◷","≋","✓","≡","▥","◴"];
 const themeQuery=matchMedia("(prefers-color-scheme: dark)");
 let draftRequest=Promise.resolve();
 let state, card, exam, page="Smart Review", filter="", timer, pending, busy=false, examOpened=0;
@@ -49,7 +49,7 @@ function theme() {
 themeQuery.addEventListener("change",theme);
 function navUpdate() {
   nav.innerHTML='<div class="nav-label">Study</div>'+modes.map((mode,i)=>navButton(mode,icons[i])).join("")+
-    '<div class="nav-label">Progress</div>'+views.slice(0,2).map((mode,i)=>navButton(mode,icons[i+6])).join("");
+    '<div class="nav-label">Progress</div>'+views.slice(0,2).map((mode,i)=>navButton(mode,icons[i+modes.length])).join("");
   document.querySelector("[data-page=Settings]").toggleAttribute("aria-current",page==="Settings");
   document.querySelector("#crumb").textContent=(modes.includes(page)?"Study":"Workspace")+" / "+page;
   document.querySelector("#daily").textContent=Math.round(state.today_seconds/60)+" / "+state.settings.minutes+" min";
@@ -85,10 +85,13 @@ function proposed(obj,value) {
   if(!value || obj.correct==null) return "";
   return `<p class="feedback ${obj.correct?"":"wrong"}">${obj.correct?"Your entry is correct.":"Your entry differs from the answer."}</p>`;
 }
+function isReasoningSkill(key) {
+  return key.startsWith("quick_")||key.startsWith("step_");
+}
 function solution(obj,value) {
   return `${proposed(obj,value)}<div class="solution-answer">${math(obj.answer)}</div>
-    <details class="details"><summary>Worked solution</summary><ol>${obj.steps.map(step=>`<li>${math(step)}</li>`).join("")}</ol>
-    <h3>Principle</h3><p>${math(obj.principle)}</p><h3>Common mistake</h3><p>${math(obj.mistake)}</p></details>`;
+    <details class="details" ${isReasoningSkill(obj.skill)?"open":""}><summary>Worked solution</summary><ol>${obj.steps.map(step=>`<li>${math(step)}</li>`).join("")}</ol>
+    <h3>Principle</h3><p>${math(obj.principle)}</p>${obj.mistake?`<h3>Common mistake</h3><p>${math(obj.mistake)}</p>`:""}</details>`;
 }
 function modeOptions() {
   const topics=state.topics.map(name=>[name,name]);
@@ -102,7 +105,9 @@ function practice() {
     "Learn New Material":"Start with untested skills in prerequisite order.",
     "Topic Practice":"Choose the material you want to practice.",
     "Weakness Review":"Work on missed concepts and prerequisite gaps.",
-    "Rapid Review":"Practice definitions, conceptual traps, and short questions."};
+    "Rapid Review":"Practice definitions, conceptual traps, and short questions.",
+    "Concept Checks":"Reinforce key definitions and recognize examples in seconds.",
+    "Method Practice":"Choose the next step or diagnose a mistake without doing the full calculation."};
   let html=title(page,descriptions[page]);
   if(page==="Topic Practice") html+=`<div class="skill-filter">${modeOptions()}</div>`;
   if(!card) {
@@ -110,7 +115,9 @@ function practice() {
     return;
   }
   const skill=state.skills.find(item=>item.id===card.spec.key);
-  const showSkill=page!=="Smart Review"||card.revealed;
+  const isMethod=card.spec.key.startsWith("step_");
+  const isConcept=isReasoningSkill(card.spec.key);
+  const showSkill=card.revealed||(page!=="Smart Review"&&!isConcept);
   const parts=card.parts.map((p,i)=>`<section class="part">
     ${card.parts.length>1?`<h3>Part ${i+1}</h3>`:""}
     <div class="prompt">${math(p.prompt)}</div>
@@ -122,7 +129,7 @@ function practice() {
     ${card.equation_text.length?`<div class="details"><strong>Relevant equations</strong>${card.equation_text.map(x=>`<p>${math(x)}</p>`).join("")}</div>`:""}
     ${card.hint_text.some(row=>row.length)?`<div class="details"><strong>Hints</strong>${card.hint_text.map((row,i)=>
       `${card.parts.length>1?`<h3>Part ${i+1}</h3>`:""}<ol>${row.map(x=>`<li>${math(x)}</li>`).join("")}</ol>`).join("")}</div>`:""}</div>`:"";
-  html+=`<article class="panel question"><div class="meta"><strong>${showSkill?h(skill.title):"Mixed review"}</strong><span class="pill">Difficulty ${card.spec.level} / 5</span></div>
+  html+=`<article class="panel question"><div class="meta"><strong>${showSkill?h(skill.title):isMethod?"Problem-solving steps":isConcept?"Core concepts":"Mixed review"}</strong><span class="pill">${isMethod?"Method practice · "+card.spec.level+" / 5":isConcept?"Concept check":"Difficulty "+card.spec.level+" / 5"}</span></div>
     <div class="question-body">${card.intro?`<div class="prompt">${math(card.intro)}</div>`:""}${parts}
     <details class="details" ${card.scratch?"open":""}><summary>Scratch work</summary>
       <label class="block" for="scratch">Notes</label><textarea id="scratch" maxlength="12000" ${card.revealed?"readonly":""}>${h(card.scratch)}</textarea>
